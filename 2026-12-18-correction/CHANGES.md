@@ -25,8 +25,14 @@ A TDL event that reloads companies every 24 hours cannot fix this, because the f
 | `test/staleConnection.test.ts` | 7 new tests: new connection per request, recovery from dropped connections, ping retry, real "Tally down" still reported, abort handling. |
 | `package.json` | Version 1.0.0 -> 1.0.1. |
 
-Everything else (export logic, Created By / Created Time columns, licence check, UI, mail) is unchanged.
-Test result: 13 suites, 68 tests passing.
+Everything else (export logic, Created By / Created Time columns, UI, mail) is unchanged.
+
+## Based on
+This correction is built on the code of the `tally-serial-license` branch, i.e. it **includes the latest licence changes**
+(two licensed TallyPrime serial numbers `741042099` and `765248040`, more robust serial reading, licence re-check from "Test Tally").
+`main` does not contain those last licence commits, so the correction was NOT copied from `main` alone.
+
+Test result: 13 suites, 70 tests passing.
 
 ## Getting the installer
 **Option A - GitHub builds it (no setup):**
