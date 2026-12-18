@@ -1,0 +1,54 @@
+name: Build Day Book Mailer installer (2026-12-18 correction)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '2026-12-18-correction/**'
+      - '.github/workflows/build-correction-installer.yml'
+
+jobs:
+  build-installer:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 2026-12-18-correction
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 2026-12-18-correction/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build application
+        run: npm run build
+
+      - name: Build Windows installer
+        run: npx electron-builder --win nsis --x64 --publish never
+
+      - name: Upload installer as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TallyDayBookMailer-Setup-1.0.1
+          path: 2026-12-18-correction/release/*.exe
+          if-no-files-found: error
+
+      - name: Publish installer as a GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: correction-2026-12-18
+          name: Day Book Mailer 1.0.1 - 2026-12-18 correction
+          body: |
+            Corrected Tally DayBook Mailer (fixes "TallyPrime is unreachable" after Tally has been idle overnight).
+            See 2026-12-18-correction/CHANGES.md for details.
+          files: 2026-12-18-correction/release/*.exe

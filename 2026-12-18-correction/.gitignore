@@ -1,0 +1,34 @@
+# Configuration and Runtime State
+config.json
+state.json
+.key
+.env
+
+# Build output
+dist/
+dist-electron/
+release/
+debug/
+installer/stage/
+installer/output/
+*.zip
+
+# Dependencies
+node_modules/
+
+# Logs and local exports
+logs/
+exports/
+exports_test/
+*.log
+
+# Temporary files
+*.tmp
+*.tmp.*
+
+# OS generated
+Thumbs.db
+[Dd]esktop.ini
+
+
+test_state*.json
